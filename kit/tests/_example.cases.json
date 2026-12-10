@@ -1,0 +1,9 @@
+{
+  "script": "Example Script ( param )",
+  "file": null,
+  "cases": [
+    { "name": "returns success for good input", "parameter": { "id": "123" }, "expect": { "json": { "errorCode": 0 } } },
+    { "name": "returns an error for missing input", "parameter": {}, "expect": { "json": { "errorCode": -1 } } },
+    { "name": "plain-text result", "parameter": "hello", "expect": { "contains": "hello" } }
+  ]
+}

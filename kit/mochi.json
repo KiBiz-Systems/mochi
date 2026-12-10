@@ -1,0 +1,9 @@
+{
+  "contextWarnTokens": 200000,
+  "contextStopTokens": 350000,
+  "maxOutputLines": 40,
+  "showLines": 200,
+  "lessonsShown": 15,
+  "files": null,
+  "dynamicPatterns": []
+}
