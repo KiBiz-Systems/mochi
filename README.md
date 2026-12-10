@@ -44,6 +44,8 @@ With ADK, an AI agent reads and changes your FileMaker file for you: tables, fie
 
 mochi uses only ADK. It needs no XML exports, no MCP server, no plug-in and nothing added to your FileMaker file.
 
+**Planned:** a UI module so agents can build native layouts that look like a polished HTML design, from design tokens and layout specs. See the [design](docs/ui-module.md).
+
 ---
 
 ## Why it exists
