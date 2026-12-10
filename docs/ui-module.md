@@ -69,6 +69,7 @@ All files live in `.mochi/ui/`:
 .mochi/ui/
   tokens.json        colours, spacing, type, radii, sizes
   styles.json        optional overrides of the built-in component styles
+  RULES.md           the agent rules for layout work (also installed as the Claude Code skill)
   icons/             one-colour SVG icons
   specs/             one spec per layout, e.g. Customer Detail.json
   out/               generated ops, preview.html, snapshots (not committed)
@@ -215,9 +216,15 @@ Runs on a spec before building, and on existing layouts (from the index's layout
 
 The agent looks at **one image per layout, once, at the end**, not a screenshot after every change.
 
-### 8. Agent rules
+### 8. Agent rules, loaded only for layout work
 
-Added to `AGENTS.mochi.md` when the module is switched on:
+The UI rules are **not** added to `AGENTS.mochi.md`. That file is read at the start of every session, so anything in it is paid for every time, even when the session never touches a layout. Instead, the rules load on demand:
+
+- **Claude Code:** `mochi ui init` installs a skill, `.claude/skills/mochi-ui/SKILL.md`. Its description ("building or changing native FileMaker layouts, themes or icons") makes Claude Code load it only for layout tasks.
+- **Other agents** (Cursor, Codex and others without skills): `AGENTS.mochi.md` gets one line: "For layout work, read `.mochi/ui/RULES.md` first."
+- **One source:** the skill and `RULES.md` hold the same text, generated from one file, so they can't drift apart. `mochi install` refreshes both on update.
+
+The rules themselves:
 
 - Never compute coordinates by hand. Write or edit a spec in `.mochi/ui/specs/` and run `mochi ui build`.
 - Use only catalogue components and token names. If something is missing, add a recipe or ask.
@@ -271,7 +278,7 @@ Each native layout step was about **2.7× bigger** than a web viewer edit, and o
 
 | Command | Does |
 |---|---|
-| `mochi ui init` | Creates `.mochi/ui/` with starter tokens and one example spec |
+| `mochi ui init` | Creates `.mochi/ui/` with starter tokens, one example spec and `RULES.md`; installs the on-demand `mochi-ui` skill for Claude Code and adds the one-line pointer to `AGENTS.mochi.md` |
 | `mochi ui theme` | Tokens → theme ops (keeps non-`ui_*` styles) and `preview.css` |
 | `mochi ui lint [spec \| --layout NAME]` | Checks a spec, or an existing layout from the index |
 | `mochi ui build SPEC` | Spec → layout ops and `preview.html` |
